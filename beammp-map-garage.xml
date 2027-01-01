@@ -1,0 +1,28 @@
+<Container version="2">
+  <Name>beammp-map-garage</Name>
+  <Repository>ghcr.io/smorcus/beammp-map-garage:v0.2.0-beta.1</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Smorcus/beammp-map-garage/issues</Support>
+  <Project>https://github.com/Smorcus/beammp-map-garage</Project>
+  <Overview>A local web dashboard for BeamMP servers. This single-container template supports isolated demo and live AMP mode. For standalone Docker servers, follow the separate two-service Compose guide in the project README; the web dashboard must not mount the Docker socket. Browse maps, inspect installed ZIP archives, select per-map client mods, and request verified stop/configure/start operations through AMP. Family accounts can change maps and installed client ZIP selections without receiving AMP credentials. Start in isolated demo mode. This is an independent beta project; BeamMP and AMP are required separately for this template's live mode. Before starting, create the two empty demo folders and make them writable by the configured UID/GID (default 99:100); see the project setup guide. Do not expose the dashboard to the public Internet.</Overview>
+  <Category>GameServers: Tools:Utilities</Category>
+  <Beta>true</Beta>
+  <Icon>https://raw.githubusercontent.com/Smorcus/beammp-map-garage/v0.2.0-beta.1/assets/icon.svg</Icon>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <ExtraParams>--read-only --tmpfs /tmp --security-opt=no-new-privileges:true --cap-drop=ALL --user 99:100</ExtraParams>
+  <Config Name="Web UI port" Target="8080" Default="8097" Mode="tcp" Description="LAN dashboard port." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Resources folder" Target="/resources" Default="/mnt/user/appdata/beammp-map-garage/demo-resources" Mode="rw" Description="For demo mode use a dedicated empty folder; in live mode point this to the BeamMP Resources folder containing Client. Never mount the entire AMP or Unraid filesystem." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Garage data" Target="/data" Default="/mnt/user/appdata/beammp-map-garage/data" Mode="rw" Description="Persistent profiles, transaction recovery and audit log; make writable by the configured UID/GID." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Demo mode" Target="DEMO_MODE" Default="1" Mode="" Description="Use 1 for isolated demo; 0 for a configured live AMP instance." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Administrator password" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Unique password of at least 12 characters." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Family password" Target="FAMILY_PASSWORD" Default="" Mode="" Description="Optional distinct password of at least 12 characters. Blank disables family access." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="AMP instance URL" Target="AMP_URL" Default="" Mode="" Description="Base URL of the BeamMP AMP instance or verified ADS proxy prefix, without the final /API/Core." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="AMP service account" Target="AMP_USERNAME" Default="" Mode="" Description="Dedicated restricted AMP account, never an administrator." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="AMP service password" Target="AMP_PASSWORD" Default="" Mode="" Description="Password for the dedicated AMP account. Keep Unraid configuration private." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="AMP map setting" Target="AMP_MAP_NODE" Default="Meta.GenericModule.Map" Mode="" Description="Verified against the selected instance's API." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="AMP custom map setting" Target="AMP_CUSTOM_MAP_NODE" Default="Meta.GenericModule.CustomMap" Mode="" Description="Verified against the selected instance's API." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Shutdown workaround" Target="AMP_SHUTDOWN_WORKAROUND" Default="0" Mode="" Description="Opt in only for the verified BeamMP Linux exit hang. Requires AMP Read Console and Stop Application." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="AMP wait seconds" Target="AMP_WAIT_SECONDS" Default="660" Mode="" Description="Default allows AMP time to stop gracefully." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
